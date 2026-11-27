@@ -41,10 +41,10 @@ void giveCardTo(Player *p, int rank);
 // Blackjack score given hand
 int handValueOf(Player *p);
 
-// Fisher-Yates O(N) modified to shuffle the first n element 
+// Fisher-Yates O(N) modified to shuffle the first n elements
 void shuffle(int *shoe, int n);
 
-// An ace is being used as 11
+// Is an ace is being used as an 11
 bool isSoft(Player *p);
 
 int main(void)
@@ -91,10 +91,10 @@ int main(void)
 void simulateGames(int rounds, Player *players, Player *dealer)
 {
     int rank, cardsDealt = 0;
-    bool reshuffle = false; // We had to reshuffle old-round cards mid-round
+    bool reshuffle = false; // True = We had to reshuffle last-round cards mid-round
 
     // Bank of cards
-    int shoe[N_CARDS] = {0};
+    int shoe[N_CARDS];
     for (int i = 0; i < N_CARDS; i++)
         shoe[i] = i % N_RANKS;
     shuffle(shoe, N_CARDS);
